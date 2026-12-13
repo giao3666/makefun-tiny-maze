@@ -1,12 +1,10 @@
-import glob
-f,=glob.glob('/input/*')
-t=open(f).read().split();i=1
-o=open('/output'+f[6:-2]+'out','w')
-for r in[0]*int(t[0]):
- r,m=map(int,t[i:i+2]);m+=1;i+=r+2
- g=[*('#'.join(t[i-r:i])+'#'*m)];s,e=map(g.index,'SE')
- g[e]='.';g[s]=0;f=[s]
- for p in f:
-  for n in p-1,p+1,p-m,p+m:
-   if g[n]=='.':g[n]=g[p]+1;f+=n,
- print((g[e],-1)[g[e]=='.'],file=o)
+from glob import*
+for p in glob('/input/*'):
+ d=open(p).read().split()[1:];o=''
+ while d:
+  r=int(d[0]);w=len(d[2])+1;s='#'.join(d[2:2+r]+['#'*w]);d=d[2+r:];v={s.find('S'):0};q=[*v]
+  for x in q:
+   for y in x-1,x+1,x-w,x+w:
+    if(s[y]!='#')>(y in v):v[y]=v[x]+1;q+=[y]
+  o+=f"{v.get(s.find('E'),-1)}\n"
+ open('/output'+p[6:-2]+'out','w').write(o)
